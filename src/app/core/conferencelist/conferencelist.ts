@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, input, Output } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, inject, input, OnInit, Output } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../models/conference';
+import { ConferenceService } from '../services/conference.service';
 
 @Component({
   selector: 'app-conferencelist',
@@ -9,11 +11,28 @@ import { Conference } from '../models/conference';
   templateUrl: './conferencelist.html',
   styleUrl: './conferencelist.css',
 })
-export class Conferencelist {
-  title:string="Liste des Conferences"
+export class Conferencelist implements OnInit {
+  private readonly conferenceService = inject(ConferenceService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  title: string = 'Liste des Conferences';
   searchTerm = '';
   favorites = input<Conference[]>([]);
   @Output() favoriteAdded = new EventEmitter<Conference>();
+  confList: Conference[] = [];
+
+  ngOnInit(): void {
+    this.loadConferences();
+  }
+
+  loadConferences(): void {
+    this.conferenceService
+      .getAllConferences()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((conferences) => {
+        this.confList = conferences;
+      });
+  }
 
   isFavorite(id: number): boolean {
     return this.favorites().some(conf => conf.id === id);
@@ -36,133 +55,4 @@ export class Conferencelist {
       String(conf.lieu).toLowerCase().includes(term),
     );
   }
-
-  confList :Conference[]=[
-
-  {
-
-   id: 1,
-
-   titre: 'Angular Workshop',
-
-   description: 'Découvrez les nouveautés d Angular et développez vos compétences.',
-
-   date: new Date('2026-10-15'),
-
-
-   lieu: 'Tunis',
-
-
-   prix: 50,
-
-
-   image: 'Images/1.jpeg',
-
-
-   nbPlaces: 30,
-
-
-   category: 'Technologie',
-
-
-   nbLikes: 0,
-
-  },
-
-
-  {
-
-   id: 2,
-
-
-   titre: 'Music Festival 2026',
-
-
-   description: 'Un festival musical avec plusieurs artistes et groupes.',
-
-
-   date: new Date('2026-10-22'),
-
-
-   lieu: 'Sousse',
-
-
-   prix: 80,
-
-
-   image: 'Images/2.jpeg',
-
-
-   nbPlaces: 500,
-
-
-   category: 'Musique',
-
-
-   nbLikes: 12,
-
-  },
-
-
-  {
-
-   id: 3,
-
-
-   titre: 'AI & Innovation Conference',
-
-
-   description: 'Une conférence consacrée à l’intelligence artificielle et à l’innovation.',
-
-
-   date: new Date('2026-11-18'),
-
-
-   lieu: 'Hammamet',
-
-
-   prix: 100,
-
-
-   image: 'Images/3.jpeg',
-
-
-   nbPlaces: 0,
-
-
-   category: 'Technologie',
-
-
-   nbLikes: 0,
-
-  },
-
-
-  {
-
-   id: 4,
-
-
-   titre: 'Startup Meetup',
-
-
-   description: 'Une rencontre entre entrepreneurs, étudiants et professionnels.',
-
-   date: new Date('2026-11-05'),
-
-   lieu: 'Tunis',
-
-   prix: 30,
-
-   image: 'Images/4.jpeg',
-
-   nbPlaces: 0,
-
-   category: 'Business',
-
-   nbLikes: 0,
-
-  },
-
- ];
 }
