@@ -36,6 +36,8 @@
     <app-conferencelist
       [favorites]="favorites()"
       (favoriteAdded)="addToFavorites($event)"
+      (conferenceUpdated)="updateFavorite($event)"
+      (conferenceDeleted)="removeFavorite($event)"
     ></app-conferencelist>
     <router-outlet></router-outlet>
   </main>

@@ -10,6 +10,30 @@
   color: var(--text);
 }
 
+.conference-form {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.conference-form h2,
+.conference-form .form-label {
+  color: var(--text);
+}
+
+.conference-form .form-control {
+  background: var(--background);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.conference-form .form-control:focus {
+  background: var(--background);
+  color: var(--text);
+}
+
 .conference-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -21,10 +45,10 @@
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.25rem;
-  border: 1px solid #333;
+  border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: #111;
-  color: #fff;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .conference-card__image {
@@ -32,27 +56,27 @@
   height: auto;
   object-fit: contain;
   border-radius: 0.5rem;
-  background: #000;
+  background: var(--background);
 }
 
 .conference-card__badge {
   align-self: flex-start;
   padding: 0.25rem 0.6rem;
-  border: 1px solid #444;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  color: #fff;
+  color: var(--text);
   font-size: 0.75rem;
 }
 
 .conference-card h2 {
   margin: 0;
-  color: #fff;
+  color: var(--text);
   font-size: 1.125rem;
 }
 
 .conference-card__description {
   margin: 0;
-  color: #fff;
+  color: var(--text);
   line-height: 1.5;
 }
 
@@ -70,12 +94,12 @@
 }
 
 .conference-card__details dt {
-  color: #fff;
+  color: var(--text-muted);
   font-size: 0.7rem;
   text-transform: uppercase;
 }
 
 .conference-card__details dd {
   margin: 0;
-  color: #fff;
+  color: var(--text);
 }

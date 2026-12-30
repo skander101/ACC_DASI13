@@ -1,6 +1,129 @@
 <section class="conference-list">
   <h1>{{ title | uppercase }}</h1>
 
+  @if (errorMessage()) {
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      {{ errorMessage() }}
+      <button type="button" class="btn-close" aria-label="Fermer" (click)="dismissError()"></button>
+    </div>
+  }
+
+  <form
+    class="conference-form mb-4"
+    #conferenceForm="ngForm"
+    (ngSubmit)="submitConference(conferenceForm)"
+  >
+    <h2 class="h5 mb-3">
+      {{ editingId() !== null ? 'Modifier la conférence' : 'Ajouter une conférence' }}
+    </h2>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="conferenceTitre">Titre</label>
+        <input
+          id="conferenceTitre"
+          name="titre"
+          class="form-control"
+          type="text"
+          required
+          [(ngModel)]="formModel.titre"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="conferenceDate">Date</label>
+        <input
+          id="conferenceDate"
+          name="date"
+          class="form-control"
+          type="date"
+          required
+          [(ngModel)]="formModel.date"
+        />
+      </div>
+
+      <div class="col-12">
+        <label class="form-label" for="conferenceDescription">Description</label>
+        <textarea
+          id="conferenceDescription"
+          name="description"
+          class="form-control"
+          rows="2"
+          required
+          [(ngModel)]="formModel.description"
+        ></textarea>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label" for="conferenceLieu">Lieu</label>
+        <input
+          id="conferenceLieu"
+          name="lieu"
+          class="form-control"
+          type="text"
+          required
+          [(ngModel)]="formModel.lieu"
+        />
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label" for="conferencePrix">Prix</label>
+        <input
+          id="conferencePrix"
+          name="prix"
+          class="form-control"
+          type="number"
+          min="0"
+          required
+          [(ngModel)]="formModel.prix"
+        />
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label" for="conferenceNbPlaces">Nombre de places</label>
+        <input
+          id="conferenceNbPlaces"
+          name="nbPlaces"
+          class="form-control"
+          type="number"
+          min="0"
+          required
+          [(ngModel)]="formModel.nbPlaces"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="conferenceCategory">Catégorie</label>
+        <input
+          id="conferenceCategory"
+          name="category"
+          class="form-control"
+          type="text"
+          required
+          [(ngModel)]="formModel.category"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="conferenceImage">Image</label>
+        <input
+          id="conferenceImage"
+          name="image"
+          class="form-control"
+          type="text"
+          [(ngModel)]="formModel.image"
+        />
+      </div>
+    </div>
+
+    <div class="conference-form__actions mt-3 d-flex gap-2">
+      <button type="submit" class="btn btn-primary" [disabled]="conferenceForm.invalid">
+        {{ editingId() !== null ? 'Modifier' : 'Ajouter' }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="resetForm()">Annuler</button>
+    </div>
+  </form>
+
   <label class="form-label" for="conferenceSearch">Rechercher</label>
   <input
     id="conferenceSearch"
@@ -14,12 +137,7 @@
   <div class="conference-grid">
     @for (conf of filteredConferences; track conf.id) {
       <article class="conference-card">
-        <img
-          class="conference-card__image"
-          [src]="conf.image"
-          [alt]="conf.titre"
-          loading="lazy"
-        />
+        <img class="conference-card__image" [src]="conf.image" [alt]="conf.titre" loading="lazy" />
         <span class="conference-card__badge">{{ conf.category }}</span>
         <h2>{{ conf.titre | uppercase }}</h2>
         <p class="conference-card__description">{{ conf.description }}</p>
@@ -47,15 +165,33 @@
           </div>
         </dl>
 
-        <button
-          type="button"
-          class="btn btn-sm w-100 mt-auto"
-          [class.btn-light]="isFavorite(conf.id)"
-          [class.btn-outline-light]="!isFavorite(conf.id)"
-          (click)="addToFavorites(conf)"
-        >
-          {{ isFavorite(conf.id) ? 'in favs' : 'add to favs' }}
-        </button>
+        <div class="conference-card__actions d-flex flex-column gap-2 mt-auto">
+          <button
+            type="button"
+            class="btn btn-sm"
+            [class.btn-light]="isFavorite(conf.id)"
+            [class.btn-outline-light]="!isFavorite(conf.id)"
+            (click)="addToFavorites(conf)"
+          >
+            {{ isFavorite(conf.id) ? 'in favs' : 'add to favs' }}
+          </button>
+          <div class="d-flex gap-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-primary w-100"
+              (click)="editConference(conf)"
+            >
+              Modifier
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-danger w-100"
+              (click)="deleteConference(conf)"
+            >
+              Supprimer
+            </button>
+          </div>
+        </div>
       </article>
     } @empty {
       <p>Aucune conférence trouvée.</p>

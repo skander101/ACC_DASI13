@@ -36,6 +36,14 @@ export class App {
     this.favorites.set([...this.favorites(), conf]);
   }
 
+  updateFavorite(conf: Conference): void {
+    this.favorites.update(items => items.map(item => (item.id === conf.id ? conf : item)));
+  }
+
+  removeFavorite(id: number): void {
+    this.favorites.update(items => items.filter(item => item.id !== id));
+  }
+
   dismissAlert(): void {
     this.alertMessage.set(null);
   }

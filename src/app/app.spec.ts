@@ -40,4 +40,17 @@ describe('App', () => {
     expect(app.favorites().filter(item => item.id === conf.id).length).toBe(1);
     expect(app.alertMessage()).toContain('déjà');
   });
+
+  it('updates and removes favorites when conference outputs fire', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    const conf = { id: 7, titre: 'Atelier Angular', category: 'Technologie' } as Conference;
+
+    app.addToFavorites(conf);
+    app.updateFavorite({ ...conf, titre: 'Atelier Angular 2' });
+    expect(app.favorites()[0].titre).toBe('Atelier Angular 2');
+
+    app.removeFavorite(conf.id);
+    expect(app.favorites().length).toBe(0);
+  });
 });
